@@ -1,0 +1,96 @@
+:root {
+  --raw-sienna: hsl(24, 74%, 58%);
+  --raw-sienna-hover: hsl(24, 80%, 52%);
+  --scarlet: hsl(13, 96%, 47%);
+  --sizzling-sunrise: hsl(51, 95%, 54%);
+
+  --bg-primary: hsl(0, 0%, 12%);
+  --bg-secondary: hsl(0, 0%, 19%);
+  --bg-card-hover: hsl(0, 0%, 22%);
+  --color-primary: hsl(0, 0%, 100%);
+  --color-secondary: hsl(0, 0%, 62%);
+  --card-shadow: hsla(0, 0%, 0%, 0.4);
+  --input-bg: hsl(0, 0%, 16%);
+  --border-color: hsl(0, 0%, 26%);
+
+  --ff-poppins: 'Poppins', sans-serif;
+  --ff-saira: 'Saira Stencil One', sans-serif;
+
+  --radius-12: 12px;
+  --radius-6: 6px;
+  --shadow-1: 10px 10px 40px var(--card-shadow);
+  --transition-1: 0.25s ease-in-out;
+}
+
+[data-theme='light'] {
+  --bg-primary: hsl(0, 0%, 92%);
+  --bg-secondary: hsl(0, 0%, 100%);
+  --bg-card-hover: hsl(0, 0%, 97%);
+  --color-primary: hsl(0, 0%, 12%);
+  --color-secondary: hsl(0, 0%, 38%);
+  --card-shadow: hsla(0, 0%, 0%, 0.1);
+  --input-bg: hsl(0, 0%, 93%);
+  --border-color: hsl(0, 0%, 84%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--ff-poppins);
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--color-secondary);
+  line-height: 1.65;
+  font-size: 15px;
+  transition: background var(--transition-1), color var(--transition-1);
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--raw-sienna);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

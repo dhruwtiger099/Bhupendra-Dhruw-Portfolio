@@ -1,0 +1,1633 @@
+.container {
+  width: min(1180px, 100% - 32px);
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   HEADER / NAVBAR (Jack. Reference)
+   ========================================================================== */
+.jack-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 50;
+  padding-block: 16px;
+  background: transparent;
+  transition: background var(--transition-1), box-shadow var(--transition-1),
+    padding var(--transition-1);
+}
+
+.jack-header.is-scrolled {
+  padding-block: 12px;
+  background: var(--bg-secondary);
+  box-shadow: var(--shadow-1);
+}
+
+.jack-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.jack-logo {
+  font-family: var(--ff-saira);
+  font-size: 1.7rem;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: baseline;
+  line-height: 1;
+}
+
+.logo-dot {
+  color: var(--raw-sienna);
+  font-size: 2rem;
+  line-height: 0.8;
+}
+
+.jack-desktop-nav {
+  display: flex;
+  align-items: center;
+}
+
+.jack-nav-list {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.jack-nav-link {
+  position: relative;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  padding-block: 4px;
+  transition: color var(--transition-1);
+}
+
+.nav-dot {
+  color: var(--raw-sienna);
+}
+
+.jack-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--raw-sienna);
+  transition: width var(--transition-1);
+}
+
+.jack-nav-link:hover,
+.jack-nav-link.active {
+  color: var(--raw-sienna);
+}
+
+.jack-nav-link.active::after,
+.jack-nav-link:hover::after {
+  width: 100%;
+}
+
+.jack-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.jack-header-github {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--transition-1), color var(--transition-1),
+    transform var(--transition-1);
+}
+
+.jack-header-github:hover {
+  border-color: var(--raw-sienna);
+  color: var(--raw-sienna);
+  transform: translateY(-1px);
+}
+
+.theme-toggle-pill {
+  position: relative;
+  width: 52px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  padding: 3px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: background var(--transition-1), border-color var(--transition-1);
+}
+
+.theme-toggle-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--bg-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(0);
+  transition: transform var(--transition-1);
+}
+
+.theme-toggle-pill.is-light .theme-toggle-thumb {
+  transform: translateX(24px);
+}
+
+.jack-mobile-toggle {
+  display: none;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--color-primary);
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.jack-mobile-nav {
+  display: none;
+}
+
+/* ==========================================================================
+   HERO SECTION (Transparent Splash + Feathered Portrait + Clean Hierarchy)
+   ========================================================================== */
+.jack-hero {
+  position: relative;
+  min-height: 100svh;
+  padding: 84px 16px 36px;
+  background: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: background var(--transition-1), color var(--transition-1);
+}
+
+.jack-hero-stage {
+  position: relative;
+  width: min(980px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.jack-hero-splash {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(860px, 100%);
+  height: min(520px, 68svh);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.jack-splash-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: saturate(1.22) contrast(1.04);
+}
+
+.jack-hero-portrait-wrap {
+  position: relative;
+  z-index: 2;
+  width: min(310px, 68vw);
+  margin: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.jack-hero-portrait {
+  width: 100%;
+  height: auto;
+  max-height: min(440px, 54svh);
+  object-fit: contain;
+  object-position: bottom center;
+}
+
+.jack-hero-content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  margin-top: -38px;
+  padding: 0 16px 8px;
+  max-width: 760px;
+}
+
+.jack-hero-eyebrow {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--raw-sienna);
+  margin-bottom: 8px;
+}
+
+[data-theme='dark'] .jack-hero-eyebrow {
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+}
+
+.jack-hero-title {
+  font-size: clamp(2rem, 4.3vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--color-primary);
+  margin-bottom: 22px;
+}
+
+[data-theme='dark'] .jack-hero-title {
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85), 0 1px 8px rgba(0, 0, 0, 0.7);
+}
+
+.jack-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.jack-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 24px;
+  border: 1.5px solid var(--color-primary);
+  background: transparent;
+  color: var(--color-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background var(--transition-1), color var(--transition-1),
+    border-color var(--transition-1);
+}
+
+.jack-hero-btn:hover:not(:disabled) {
+  background: var(--color-primary);
+  color: var(--bg-primary);
+  border-color: var(--color-primary);
+}
+
+.jack-hero-btn-secondary {
+  border-color: var(--raw-sienna);
+  background: var(--raw-sienna);
+  color: #ffffff;
+}
+
+.jack-hero-btn-secondary:hover:not(:disabled) {
+  background: var(--raw-sienna-hover);
+  border-color: var(--raw-sienna-hover);
+  color: #ffffff;
+}
+
+.jack-hero-notice {
+  margin: 14px auto 0;
+  max-width: 520px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--raw-sienna);
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Left Vertical Social Rail & Right SCROLL Rail */
+.jack-hero-social {
+  position: absolute;
+  left: 36px;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  z-index: 4;
+}
+
+.jack-hero-social::after {
+  content: '';
+  width: 1px;
+  height: 44px;
+  background: var(--color-secondary);
+  opacity: 0.6;
+}
+
+.jack-hero-social-link {
+  color: var(--color-secondary);
+  transition: color var(--transition-1), transform var(--transition-1);
+  display: inline-flex;
+}
+
+.jack-hero-social-link:hover {
+  color: var(--raw-sienna);
+  transform: translateY(-2px);
+}
+
+.jack-scroll-down {
+  position: absolute;
+  right: 32px;
+  bottom: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: var(--color-secondary);
+  writing-mode: vertical-rl;
+  transition: color var(--transition-1);
+}
+
+.jack-scroll-down::after {
+  content: '';
+  width: 1px;
+  height: 44px;
+  background: var(--color-secondary);
+  opacity: 0.6;
+}
+
+.jack-scroll-down:hover {
+  color: var(--raw-sienna);
+}
+
+/* ==========================================================================
+   STATS STRIP
+   ========================================================================== */
+.jack-stats-section {
+  padding: 72px 0 36px;
+}
+
+.jack-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.jack-stat-card {
+  width: 100%;
+  background: var(--bg-secondary);
+  padding: 24px 22px;
+  border-radius: var(--radius-12);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-1);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--transition-1), border-color var(--transition-1);
+}
+
+.jack-stat-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--raw-sienna);
+}
+
+.jack-stat-icon {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--raw-sienna);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jack-stat-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.jack-stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--raw-sienna);
+}
+
+.jack-stat-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-top: 3px;
+}
+
+.jack-stat-arrow {
+  color: var(--color-secondary);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   SHARED SECTION STYLING (Vertical Tag + Section Title)
+   ========================================================================== */
+.jack-section {
+  padding: 76px 0;
+  scroll-margin-top: 76px;
+}
+
+.jack-two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.jack-section-intro-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.jack-vertical-tag {
+  flex-shrink: 0;
+  margin-top: 4px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.jack-vertical-tag::before {
+  content: '';
+  width: 1px;
+  height: 26px;
+  background: var(--raw-sienna);
+}
+
+.jack-section-title {
+  font-size: clamp(1.6rem, 2.7vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--color-primary);
+}
+
+.jack-body-copy {
+  color: var(--color-secondary);
+  margin-bottom: 24px;
+  max-width: 64ch;
+}
+
+/* Buttons */
+.jack-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.jack-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-6);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all var(--transition-1);
+}
+
+.jack-btn-sm {
+  padding: 8px 14px;
+  font-size: 0.78rem;
+}
+
+.jack-btn-primary {
+  background: var(--raw-sienna);
+  color: #ffffff;
+}
+
+.jack-btn-primary:hover:not(:disabled) {
+  background: var(--raw-sienna-hover);
+  transform: translateY(-2px);
+}
+
+.jack-btn-outline {
+  background: transparent;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.jack-btn-outline:hover:not(:disabled) {
+  background: var(--color-primary);
+  color: var(--bg-primary);
+}
+
+.jack-btn-submit {
+  width: 100%;
+  background: var(--color-primary);
+  color: var(--bg-primary);
+}
+
+.jack-btn-submit:hover {
+  background: var(--raw-sienna);
+  color: #ffffff;
+}
+
+/* Inline Notice */
+.jack-inline-notice {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--raw-sienna);
+  background: var(--bg-secondary);
+  color: var(--color-primary);
+  font-size: 0.84rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.jack-inline-notice.is-col {
+  flex-direction: column;
+}
+
+.jack-notice-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.jack-notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   ABOUT SECTION (Compact Profile Card + Narrative)
+   ========================================================================== */
+.jack-profile-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-12);
+  padding: 26px;
+  box-shadow: var(--shadow-1);
+}
+
+.jack-profile-top {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.jack-profile-avatar {
+  width: 96px;
+  height: 112px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid var(--raw-sienna);
+  background: linear-gradient(
+    145deg,
+    #252527 0%,
+    rgba(227, 132, 69, 0.28) 100%
+  );
+  flex-shrink: 0;
+}
+
+.jack-profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+
+.jack-profile-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.jack-profile-role {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--raw-sienna);
+  margin-top: 2px;
+}
+
+.jack-profile-sub {
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+  margin-top: 2px;
+}
+
+.jack-profile-divider {
+  height: 1px;
+  background: var(--border-color);
+  margin: 20px 0;
+}
+
+.jack-profile-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.jack-profile-meta li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.88rem;
+  color: var(--color-primary);
+  min-width: 0;
+}
+
+.jack-profile-meta svg {
+  color: var(--raw-sienna);
+  flex-shrink: 0;
+}
+
+.jack-profile-meta a,
+.jack-profile-meta span {
+  overflow-wrap: anywhere;
+}
+
+.jack-profile-meta a:hover {
+  color: var(--raw-sienna);
+}
+
+.jack-profile-github-btn {
+  margin-top: 20px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: border-color var(--transition-1), transform var(--transition-1);
+}
+
+.jack-profile-github-btn:hover {
+  border-color: var(--raw-sienna);
+  transform: translateY(-2px);
+}
+
+.jack-profile-github-btn svg:first-child {
+  color: var(--raw-sienna);
+  flex-shrink: 0;
+}
+
+.jack-profile-github-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.jack-profile-github-text strong {
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.jack-profile-github-text span {
+  font-size: 0.76rem;
+  color: var(--color-secondary);
+}
+
+.jack-focus-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.jack-focus-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-12);
+  padding: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.jack-focus-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(227, 132, 69, 0.14);
+  color: var(--raw-sienna);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.jack-focus-title {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 4px;
+}
+
+.jack-focus-desc {
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+}
+
+/* ==========================================================================
+   SKILLS SECTION (Toggle Pill + Progress-Free Skill Cards)
+   ========================================================================== */
+.jack-skills-layout {
+  align-items: center;
+}
+
+.jack-skills-toggle {
+  position: relative;
+  display: inline-flex;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 5px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-1);
+  gap: 4px;
+}
+
+.jack-toggle-btn {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition-1), color var(--transition-1);
+}
+
+.jack-toggle-btn.active {
+  background: var(--raw-sienna);
+  color: #ffffff;
+}
+
+.jack-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 14px;
+}
+
+.jack-skill-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-12);
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  box-shadow: var(--shadow-1);
+  transition: transform var(--transition-1), border-color var(--transition-1);
+}
+
+.jack-skill-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--raw-sienna);
+}
+
+.jack-skill-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(227, 132, 69, 0.14);
+  color: var(--raw-sienna);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jack-skill-name {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.jack-skill-group {
+  font-size: 0.72rem;
+  color: var(--color-secondary);
+}
+
+/* ==========================================================================
+   EXPERIENCE TIMELINE & EDUCATION
+   ========================================================================== */
+.jack-timeline {
+  position: relative;
+  margin-top: 28px;
+  padding-left: 34px;
+  border-left: 2px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.jack-timeline-item {
+  position: relative;
+}
+
+.jack-timeline-marker {
+  position: absolute;
+  left: -50px;
+  top: 18px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--raw-sienna);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 5px var(--bg-primary);
+}
+
+.jack-timeline-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-12);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-1);
+}
+
+.jack-timeline-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.jack-timeline-role {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.jack-timeline-company {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--raw-sienna);
+  margin-top: 2px;
+}
+
+.jack-timeline-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.jack-period-pill {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+}
+
+.jack-current-pill {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.16);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.jack-progression-box {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+.jack-progression-title {
+  color: var(--raw-sienna);
+  font-weight: 600;
+}
+
+.jack-progression-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-primary);
+}
+
+.jack-progression-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.jack-resp-list {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+}
+
+.jack-resp-item {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.88rem;
+  color: var(--color-secondary);
+}
+
+.jack-resp-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--raw-sienna);
+}
+
+.jack-education-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.jack-education-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-12);
+  padding: 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  box-shadow: var(--shadow-1);
+}
+
+.jack-education-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: rgba(227, 132, 69, 0.14);
+  color: var(--raw-sienna);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.jack-education-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   PROJECTS / WORKS SECTION
+   ========================================================================== */
+.jack-section-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.jack-header-aside {
+  max-width: 440px;
+  font-size: 0.86rem;
+  color: var(--color-secondary);
+}
+
+.jack-header-aside code,
+.jack-project-note code {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  color: var(--color-primary);
+  font-size: 0.78rem;
+}
+
+.jack-github-profile-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 16px 20px;
+  border-radius: var(--radius-12);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-1);
+  transition: border-color var(--transition-1), transform var(--transition-1);
+}
+
+.jack-github-profile-banner:hover {
+  border-color: var(--raw-sienna);
+  transform: translateY(-2px);
+}
+
+.jack-github-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.jack-github-banner-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border: 2px solid var(--raw-sienna);
+  background: #252527;
+  flex-shrink: 0;
+}
+
+.jack-github-banner-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.jack-github-banner-title svg {
+  color: var(--raw-sienna);
+}
+
+.jack-github-handle {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--raw-sienna);
+}
+
+.jack-github-banner-url {
+  font-size: 0.82rem;
+  color: var(--color-secondary);
+  word-break: break-all;
+}
+
+.jack-github-banner-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--raw-sienna);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.jack-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.jack-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--color-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-1);
+}
+
+.jack-filter-btn:hover {
+  border-color: var(--raw-sienna);
+}
+
+.jack-filter-btn.active {
+  background: var(--raw-sienna);
+  border-color: var(--raw-sienna);
+  color: #ffffff;
+}
+
+.jack-filter-count {
+  font-size: 0.74rem;
+  opacity: 0.85;
+}
+
+.jack-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.jack-project-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-12);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--shadow-1);
+  transition: transform var(--transition-1), border-color var(--transition-1);
+}
+
+.jack-project-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--raw-sienna);
+}
+
+.jack-project-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.jack-project-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(227, 132, 69, 0.14);
+  color: var(--raw-sienna);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jack-project-category {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+}
+
+.jack-project-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1.35;
+}
+
+.jack-project-desc {
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+}
+
+.jack-project-note {
+  font-size: 0.82rem;
+  color: var(--color-secondary);
+}
+
+.jack-project-techs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.jack-tech-pill {
+  font-size: 0.73rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--input-bg);
+  color: var(--raw-sienna);
+  font-weight: 500;
+}
+
+.jack-project-footer {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-color);
+}
+
+.jack-private-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--color-secondary);
+}
+
+.jack-project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.jack-project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--raw-sienna);
+}
+
+.jack-project-link:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   CONTACT SECTION
+   ========================================================================== */
+.jack-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.jack-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+
+.jack-contact-item > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.jack-contact-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--raw-sienna);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.jack-contact-label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.jack-contact-val {
+  font-size: 0.88rem;
+  color: var(--color-secondary);
+  overflow-wrap: anywhere;
+}
+
+.jack-contact-link:hover {
+  color: var(--raw-sienna);
+}
+
+.jack-contact-placeholder {
+  font-size: 0.84rem;
+  color: var(--color-secondary);
+  font-style: italic;
+}
+
+.jack-contact-form {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-12);
+  padding: 28px;
+  box-shadow: var(--shadow-1);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.jack-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.jack-form-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.jack-input-wrap {
+  position: relative;
+}
+
+.jack-input-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-secondary);
+  pointer-events: none;
+}
+
+.jack-input {
+  width: 100%;
+  background: var(--input-bg);
+  border: 1px solid transparent;
+  border-radius: var(--radius-12);
+  padding: 12px 14px 12px 42px;
+  color: var(--raw-sienna);
+  font-size: 0.9rem;
+  transition: border-color var(--transition-1);
+}
+
+.jack-input::placeholder {
+  color: var(--color-secondary);
+  opacity: 0.7;
+}
+
+.jack-input:focus {
+  outline: none;
+  border-color: var(--raw-sienna);
+}
+
+.jack-input.has-error {
+  border-color: #f87171;
+}
+
+.jack-textarea {
+  padding-left: 14px;
+  resize: vertical;
+  min-height: 118px;
+}
+
+.jack-field-error {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: #f87171;
+}
+
+/* ==========================================================================
+   FOOTER & FLOATING GO-TOP BUTTON
+   ========================================================================== */
+.jack-footer {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  padding: 24px 0;
+}
+
+.jack-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.jack-copyright {
+  font-size: 0.86rem;
+  color: var(--color-secondary);
+}
+
+.jack-copyright span {
+  color: var(--raw-sienna);
+  font-weight: 600;
+}
+
+.jack-go-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--color-primary);
+  background: var(--bg-primary);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 40;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: all var(--transition-1);
+}
+
+.jack-go-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.jack-go-top:hover {
+  background: var(--raw-sienna);
+  border-color: var(--raw-sienna);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 992px) {
+  .jack-desktop-nav {
+    display: none;
+  }
+
+  .jack-mobile-toggle {
+    display: inline-flex;
+  }
+
+  .jack-mobile-nav {
+    display: block;
+    position: fixed;
+    top: 68px;
+    left: 0;
+    width: 100%;
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0 20px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+  }
+
+  .jack-mobile-nav.is-open {
+    max-height: 360px;
+    padding: 16px 20px 22px;
+  }
+
+  .jack-mobile-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .jack-mobile-link {
+    display: block;
+    padding: 8px 4px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  .jack-mobile-link.active {
+    color: var(--raw-sienna);
+  }
+
+  .jack-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .jack-two-col {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .jack-projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .jack-hero {
+    min-height: 92svh;
+    padding: 84px 12px 32px;
+  }
+
+  .jack-hero-splash {
+    top: -16px;
+    height: 360px;
+  }
+
+  .jack-hero-portrait-wrap {
+    width: min(260px, 66vw);
+  }
+
+  .jack-hero-portrait {
+    max-height: 340px;
+  }
+
+  .jack-hero-content {
+    margin-top: -28px;
+    padding: 0 10px 10px;
+  }
+
+  .jack-hero-social {
+    left: 16px;
+  }
+
+  .jack-scroll-down {
+    right: 14px;
+  }
+
+  .jack-stats-grid,
+  .jack-focus-grid,
+  .jack-resp-list,
+  .jack-projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .jack-hero-social,
+  .jack-scroll-down {
+    display: none;
+  }
+
+  .jack-hero-splash {
+    height: 310px;
+  }
+
+  .jack-hero-portrait-wrap {
+    width: min(230px, 68vw);
+  }
+
+  .jack-hero-portrait {
+    max-height: 300px;
+  }
+
+  .jack-hero-content {
+    margin-top: -22px;
+    padding: 0 8px 8px;
+  }
+
+  .jack-profile-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .jack-btn-group {
+    flex-direction: column;
+  }
+
+  .jack-btn-group .jack-btn {
+    width: 100%;
+  }
+
+  .jack-go-top {
+    right: 14px;
+    bottom: 14px;
+  }
+}
