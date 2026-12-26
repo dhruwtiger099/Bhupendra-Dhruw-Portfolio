@@ -21,7 +21,7 @@ export const PROFILE = {
   // Editable placeholder: paste your LinkedIn profile URL when ready
   linkedinUrl: '',
   linkedinPlaceholder: 'Add LinkedIn URL (portfolioData.js)',
-  resumePdfPath: `${import.meta.env.BASE_URL}RESUME.pdf`,
+  resumePdfPath: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/RESUME.pdf`,
   resumeFileName: 'RESUME.pdf',
 };
 
