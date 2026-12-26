@@ -40,14 +40,14 @@ export function AboutSection({ onNavigate }) {
         setResumeStatus({
           type: 'info',
           message:
-            'Resume PDF not added yet. Place Bhupendra-Dhruw-Resume.pdf inside public/ to enable download.',
+            'Resume PDF not added yet. Place RESUME.pdf inside public/ to enable download.',
         });
       }
     } catch {
       setResumeStatus({
         type: 'info',
         message:
-          'Resume PDF not added yet. Place Bhupendra-Dhruw-Resume.pdf inside public/ to enable download.',
+          'Resume PDF not added yet. Place RESUME.pdf inside public/ to enable download.',
       });
     } finally {
       setCheckingResume(false);
@@ -155,9 +155,8 @@ export function AboutSection({ onNavigate }) {
 
           {resumeStatus && (
             <div
-              className={`jack-inline-notice ${
-                resumeStatus.type === 'success' ? 'is-success' : 'is-info'
-              }`}
+              className={`jack-inline-notice ${resumeStatus.type === 'success' ? 'is-success' : 'is-info'
+                }`}
               role="status"
             >
               <Info size={16} aria-hidden="true" />

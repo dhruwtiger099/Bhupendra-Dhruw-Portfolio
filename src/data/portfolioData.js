@@ -21,8 +21,8 @@ export const PROFILE = {
   // Editable placeholder: paste your LinkedIn profile URL when ready
   linkedinUrl: '',
   linkedinPlaceholder: 'Add LinkedIn URL (portfolioData.js)',
-  resumePdfPath: `${import.meta.env.BASE_URL}Bhupendra-Dhruw-Resume.pdf`,
-  resumeFileName: 'Bhupendra-Dhruw-Resume.pdf',
+  resumePdfPath: `${import.meta.env.BASE_URL}RESUME.pdf`,
+  resumeFileName: 'RESUME.pdf',
 };
 
 export const HERO = {
